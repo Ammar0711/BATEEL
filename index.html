@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - BATEEL</title>
+    <link rel="icon" type="image/png" href="./photo/logo2.png">
+    <link rel="prefetch" href="home.html">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <style>
+        :root {
+            --bg-cream: #FFF9E5;
+            --accent-rose: #E5A9C0;
+            --accent-lavender: #C4A6D7;
+            --text-plum: #000000;
+            --white: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            background-image: url('./photo/pattren.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .login-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 1px solid rgba(196, 166, 215, 0.3);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+            .login-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .kitty-logo {
+            position: relative;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+            .kitty-logo img {
+                width: 220px;
+                height: auto;
+                position: absolute;
+                top: 130%;
+                left: 50%;
+                transform: translate(-50%, -60%);
+                z-index: 15;
+            }
+
+        h2 {
+            margin: 0 0 10px;
+            color: var(--text-plum);
+            font-weight: 700;
+        }
+
+        p {
+            color: #555;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+            .input-group input {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid #eee;
+                border-radius: 15px;
+                outline: none;
+                font-family: 'Tajawal';
+                box-sizing: border-box;
+                transition: 0.3s;
+                background: #fff;
+            }
+
+                .input-group input:focus {
+                    border-color: var(--accent-lavender);
+                }
+
+            .input-group label {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #aaa;
+                pointer-events: none;
+                transition: 0.3s;
+            }
+
+            .input-group input:focus + label,
+            .input-group input:not(:placeholder-shown) + label {
+                top: -10px;
+                right: 10px;
+                background: white;
+                padding: 0 8px;
+                font-size: 0.8rem;
+                color: var(--accent-lavender);
+                font-weight: bold;
+            }
+
+        .remember-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+            .remember-box input {
+                cursor: pointer;
+                accent-color: var(--accent-rose);
+            }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-rose);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(229, 169, 192, 0.4);
+        }
+
+            .login-btn:hover {
+                background: var(--accent-lavender);
+                transform: scale(1.02);
+            }
+
+        .footer-links {
+            margin-top: 25px;
+            font-size: 0.85rem;
+        }
+
+            .footer-links a {
+                color: var(--accent-lavender);
+                text-decoration: none;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+
+                .footer-links a:hover {
+                    color: var(--accent-rose);
+                }
+
+        .divider {
+            color: #ccc;
+            margin: 0 10px;
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-10px);
+            }
+
+            75% {
+                transform: translateX(10px);
+            }
+        }
+
+        /* تنسيق الإشعارات لتكون كيرف */
+        .swal-curved-popup {
+            border-radius: 30px !important;
+        }
+
+        .swal-curved-button {
+            border-radius: 15px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="kitty-logo">
+            <img src="./photo/flower.png" alt="Logo">
+        </div>
+
+        <h2>تسجيل الدخول</h2>
+        <p>BATEEL SITE</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="email" id="email" required placeholder=" ">
+                <label>البريد الإلكتروني</label>
+            </div>
+            <div class="input-group">
+                <input type="password" id="password" required placeholder=" ">
+                <label>كلمة المرور</label>
+            </div>
+
+            <label class="remember-box">
+                <input type="checkbox" id="rememberMe">
+                تذكرني
+            </label>
+
+            <button type="submit" class="login-btn">دخول</button>
+        </form>
+
+        <div class="footer-links">
+            <a href="forgot-password.html">نسيتِ كلمة السر؟</a>
+            <span class="divider">|</span>
+            <a href="signup.html">إنشاء حساب جديد</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyCJLWfGviuuMeVFOfez3rlQq3nxmjD-PLc",
+        authDomain: "bateel-7.firebaseapp.com",
+        projectId: "bateel-7",
+        storageBucket: "bateel-7.firebasestorage.app",
+        messagingSenderId: "789485819824",
+        appId: "1:789485819824:web:6721b0f49c37192d6e2875",
+        measurementId: "G-1T2JY6463K"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        document.addEventListener('DOMContentLoaded', () => {
+        const savedEmail = localStorage.getItem('bateel_email');
+        if (savedEmail) {
+        document.getElementById('email').value = savedEmail;
+        document.getElementById('rememberMe').checked = true;
+        }
+        });
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('password').value;
+        const rememberMe = document.getElementById('rememberMe').checked;
+
+        signInWithEmailAndPassword(auth, email, pass)
+        .then(() => {
+        if (rememberMe) {
+        localStorage.setItem('bateel_email', email);
+        } else {
+        localStorage.removeItem('bateel_email');
+        }
+        window.location.href = "home.html";
+        })
+        .catch((error) => {
+        const card = document.querySelector('.login-card');
+        card.classList.add('shake');
+        setTimeout(() => card.classList.remove('shake'), 500);
+
+        Swal.fire({
+        icon: 'error',
+        title: 'خطأ في الدخول',
+        text: 'تأكد من البريد الإلكتروني أو كلمة المرور',
+        confirmButtonText: 'حسناً',
+        confirmButtonColor: '#E5A9C0',
+        customClass: {
+        popup: 'swal-curved-popup',
+        confirmButton: 'swal-curved-button'
+        }
+        });
+        });
+        });
+    </script>
+</body>
+</html>

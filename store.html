@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتجر الذكي</title>
+    <link rel="icon" type="image/png" href="./photo/logo2.png">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="prefetch" href="home.html">
+    <link rel="prefetch" href="goals.html">
+    <link rel="prefetch" href="profile.html">
+
+    <style>
+        :root {
+            --bg-cream: #FFF9E5;
+            --accent-rose: #E5A9C0;
+            --accent-lavender: #C4A6D7;
+            --text-plum: #000000;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-plum);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* السايد بار */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: var(--white);
+            position: fixed;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-inline-end: 2px solid var(--bg-cream);
+            z-index: 1000;
+        }
+
+        [dir="rtl"] .sidebar {
+            right: 0;
+        }
+
+        [dir="ltr"] .sidebar {
+            left: 0;
+        }
+
+        .sidebar-logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #5C3249;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 2px solid var(--bg-cream);
+            padding-bottom: 15px;
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--text-plum);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                background-color: var(--accent-rose);
+                color: white;
+            }
+
+        .main-container {
+            flex: 1;
+            padding: 40px;
+            box-sizing: border-box;
+            margin-inline-start: 250px;
+            transition: margin 0.3s ease;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+            }
+
+                .sidebar span, .sidebar-logo {
+                    display: none;
+                }
+
+            .main-container {
+                margin-inline-start: 80px;
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .user-profile-trigger {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+
+            .user-profile-trigger:hover {
+                transform: scale(1.1);
+            }
+
+        .user-initial {
+            width: 45px;
+            height: 45px;
+            background: var(--accent-lavender);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--bg-cream);
+        }
+
+            .product-card:hover {
+                transform: translateY(-5px);
+            }
+
+        .product-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            background: #f9f9f9;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            display: block;
+            color: var(--accent-rose);
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin: 10px 0;
+        }
+
+        .card-btns {
+            display: flex;
+            gap: 10px;
+            padding: 0 15px 20px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 12px;
+            border-radius: 20px;
+            font-family: 'Tajawal';
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .btn-desc {
+            background-color: var(--accent-lavender);
+            color: white;
+        }
+
+        .btn-buy {
+            background-color: var(--accent-rose);
+            color: white;
+        }
+
+        .btn-action:hover {
+            opacity: 0.85;
+            transform: scale(1.02);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 35px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.3s ease;
+        }
+
+            /* تنسيق خاص لعرض PDF */
+            .modal-content.wide {
+                max-width: 80%;
+                height: 85vh;
+            }
+
+        #pdfFrame {
+            width: 100%;
+            height: 70vh;
+            border: none;
+            border-radius: 15px;
+            margin-top: 15px;
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--accent-rose);
+        }
+
+        .btn-orders-top {
+            background: var(--white);
+            border: 2px solid var(--accent-lavender);
+            color: var(--accent-lavender);
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            font-family: 'Tajawal';
+            margin-inline-end: 15px;
+        }
+
+        .order-item {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border-inline-start: 5px solid var(--accent-lavender);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: #ffeaa7;
+            color: #b7791f;
+        }
+
+        .status-confirmed {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-processing {
+            background: #fdf2f8;
+            color: #9d174d;
+        }
+
+        .status-shipping {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .status-delivered {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-completed {
+            background: #55efc4;
+            color: #00875a;
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="home.html" style="text-decoration: none; color: inherit;">BATEEL</a>
+        </div>
+        <nav style="flex: 1; display: flex; flex-direction: column;">
+            <a href="home.html" class="nav-link"><i class="fas fa-home"></i> <span id="nav-home">الرئيسية</span></a>
+            <a href="goals.html" class="nav-link"><i class="fas fa-bullseye"></i> <span id="nav-goals">أهدافي</span></a>
+            <a href="store.html" class="nav-link active"><i class="fas fa-shopping-bag"></i> <span id="nav-store">المتجر</span></a>
+            <a href="profile.html" class="nav-link"><i class="fas fa-user-edit"></i> <span id="nav-profile">البروفايل</span></a>
+            <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> <span id="txt-about">عن الموقع</span></a>
+
+            <div style="margin-top: auto;">
+                <a href="javascript:void(0)" onclick="toggleLanguage()" class="nav-link">
+                    <i class="fas fa-language"></i> <span id="txt-lang">English</span>
+                </a>
+                <a href="javascript:void(0)" onclick="logout()" class="nav-link" style="color: #ff4d4d;">
+                    <i class="fas fa-sign-out-alt"></i> <span id="nav-logout">تسجيل خروج</span>
+                </a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-container">
+        <div class="header-actions">
+            <h2 id="page-title">متجر المنتجات</h2>
+            <div style="display: flex; align-items: center;">
+                <button onclick="openOrdersModal()" class="btn-orders-top">
+                    <i class="fas fa-box"></i> <span id="txt-orders-btn">طلباتي</span>
+                </button>
+                <a href="profile.html" class="user-profile-trigger">
+                    <div class="user-initial" id="user-initial">?</div>
+                </a>
+            </div>
+        </div>
+        <div class="products-grid" id="products-list"></div>
+    </main>
+
+    <div id="descModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="color: var(--accent-rose);"></h2>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 15px 0;">
+            <div id="modalDesc" style="line-height: 1.6; color: #555;"></div>
+        </div>
+    </div>
+
+    <div id="ordersModal" class="modal">
+        <div class="modal-content" style="max-width: 550px;">
+            <span class="close-modal" onclick="closeOrdersModal()">&times;</span>
+            <h2 id="orders-title" style="color: var(--accent-lavender); margin-bottom: 20px;">📦 طلباتي</h2>
+            <div id="ordersList" style="max-height: 400px; overflow-y: auto; padding: 5px;">
+                <p style="text-align: center; color: #888;">جاري تحميل الطلبات...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content" style="max-width: 400px; border: 2px solid var(--accent-lavender);">
+            <h2 id="success-msg-title" style="color: var(--accent-lavender); margin-bottom: 10px;">تم بنجاح!</h2>
+            <p id="success-msg-body" style="color: #555; line-height: 1.6;"></p>
+            <button onclick="closeSuccessModal()" class="btn-action btn-desc" style="margin-top: 20px; width: 100px; display: inline-flex;">موافق</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, addDoc, serverTimestamp, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyCJLWfGviuuMeVFOfez3rlQq3nxmjD-PLc",
+        authDomain: "bateel-7.firebaseapp.com",
+        projectId: "bateel-7",
+        storageBucket: "bateel-7.firebasestorage.app",
+        messagingSenderId: "789485819824",
+        appId: "1:789485819824:web:6721b0f49c37192d6e2875",
+        measurementId: "G-1T2JY6463K"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const translations = {
+        ar: {
+        title: "متجر المنتجات",
+        desc: "التفاصيل",
+        viewProduct: "عرض المنتج",
+        buy: "شراء الآن",
+        currency: "JOD",
+        noDesc: "لا يوجد وصف متوفر.",
+        home: "الرئيسية",
+        goals: "أهدافي",
+        store: "المتجر",
+        profile: "البروفايل",
+        langTxt: "English",
+        logout: "تسجيل خروج",
+        ordersBtn: "طلباتي",
+        ordersTitle: "طلباتي",
+        loading: "جاري التحميل...",
+        empty: "لا توجد طلبات حالياً",
+        pending: "قيد الانتظار",
+        confirmed: "تم تأكيد طلبك",
+        processing: "طلبك قيد التنفيذ",
+        shipping: "طلبك في التوصيل",
+        delivered: "تم التوصيل",
+        completed: "تم التنفيذ",
+        dir: "rtl"
+        },
+        en: {
+        title: "Product Store",
+        desc: "Details",
+        viewProduct: "View Product",
+        buy: "Buy Now",
+        currency: "JOD",
+        noDesc: "No description available.",
+        home: "Home",
+        goals: "Goals",
+        store: "Store",
+        profile: "Profile",
+        langTxt: "العربية",
+        logout: "Logout",
+        ordersBtn: "My Orders",
+        ordersTitle: "My Orders",
+        loading: "Loading...",
+        empty: "No orders yet",
+        pending: "Pending",
+        confirmed: "Order Confirmed",
+        processing: "Processing Your Order",
+        shipping: "Out for Delivery",
+        delivered: "Delivered",
+        completed: "Completed",
+        dir: "ltr"
+        }
+        };
+
+        function applyLanguage() {
+        const lang = localStorage.getItem('lang') || 'ar';
+        const t = translations[lang];
+        document.documentElement.lang = lang;
+        document.documentElement.dir = t.dir;
+        document.getElementById('page-title').innerText = t.title;
+        document.getElementById('txt-lang').innerText = t.langTxt;
+        document.getElementById('nav-home').innerText = t.home;
+        document.getElementById('nav-goals').innerText = t.goals;
+        document.getElementById('nav-store').innerText = t.store;
+        document.getElementById('nav-profile').innerText = t.profile;
+        document.getElementById('txt-about').innerText = lang === 'ar' ? "عن الموقع" : "About Site";
+        document.getElementById('nav-logout').innerText = t.logout;
+        document.getElementById('txt-orders-btn').innerText = t.ordersBtn;
+        document.getElementById('orders-title').innerText = t.ordersTitle;
+        loadProducts();
+        }
+
+        window.toggleLanguage = () => {
+        const current = localStorage.getItem('lang') === 'en' ? 'ar' : 'en';
+        localStorage.setItem('lang', current);
+        applyLanguage();
+        };
+
+        window.logout = () => signOut(auth).then(() => window.location.href = "index.html");
+
+        onAuthStateChanged(auth, (user) => {
+        if (user) {
+        const userName = user.displayName || user.email.split('@')[0];
+        document.getElementById('user-initial').innerText = userName.charAt(0).toUpperCase();
+        applyLanguage();
+        } else { window.location.href = "index.html"; }
+        });
+
+        function loadProducts() {
+        const lang = localStorage.getItem('lang') || 'ar';
+        const t = translations[lang];
+        onSnapshot(collection(db, "products"), (snapshot) => {
+        const list = document.getElementById('products-list');
+        list.innerHTML = "";
+        snapshot.forEach(doc => {
+        const p = doc.data();
+        const name = lang === 'ar' ? (p.name_ar || p.name) : (p.name_en || p.name);
+        const desc = lang === 'ar' ? (p.desc_ar || t.noDesc) : (p.desc_en || t.noDesc);
+        const hasPdf = p.pdf_link && p.pdf_link.trim() !== "";
+        const btnLabel = hasPdf ? t.viewProduct : t.desc;
+
+        const card = document.createElement('div');
+        card.className = "product-card";
+        card.innerHTML = `
+        <img src="${p.image || 'https://via.placeholder.com/300'}" class="product-img">
+        <div class="product-info">
+        <h3>${name}</h3>
+        <span class="product-price">${p.price} ${t.currency}</span>
+        </div>
+        <div class="card-btns">
+        <button class="btn-action btn-desc" onclick="handleViewProduct('${name.replace(/'/g, "\\'")}', '${desc.replace(/'/g, "\\'")}', '${p.pdf_link || ''}')">
+        <i class="fas ${hasPdf ? 'fa-eye' : 'fa-info-circle'}" style="margin-inline-end:5px;"></i> ${btnLabel}
+        </button>
+        <button class="btn-action btn-buy" onclick="handlePurchase('${name.replace(/'/g, "\\'")}', '${p.price}')">
+        <i class="fas fa-shopping-cart" style="margin-inline-end:5px;"></i> ${t.buy}
+        </button>
+        </div>`;
+        list.appendChild(card);
+        });
+        });
+        }
+
+        window.handleViewProduct = (title, desc, pdfLink) => {
+        const modal = document.getElementById('descModal');
+        const content = modal.querySelector('.modal-content');
+        const displayArea = document.getElementById('modalDesc');
+        document.getElementById('modalTitle').innerText = title;
+
+        if (pdfLink && pdfLink.trim() !== "") {
+        content.classList.add('wide');
+        displayArea.innerHTML = `<iframe src="${pdfLink}" id="pdfFrame"></iframe>`;
+        } else {
+        content.classList.remove('wide');
+        displayArea.innerText = desc;
+        }
+        modal.style.display = 'flex';
+        };
+
+        window.closeModal = () => {
+        document.getElementById('descModal').style.display = 'none';
+        document.getElementById('modalDesc').innerHTML = "";
+        };
+
+        window.handlePurchase = async (name, price) => {
+        if (!auth.currentUser) return;
+        try {
+        await addDoc(collection(db, "orders"), {
+        productName: name,
+        price: price,
+        userEmail: auth.currentUser.email,
+        status: "pending",
+        createdAt: serverTimestamp()
+        });
+        showSuccessMessage(name);
+        } catch (e) { console.error(e); }
+        };
+
+        function showSuccessMessage(productName) {
+        const lang = localStorage.getItem('lang') || 'ar';
+        const modal = document.getElementById('successModal');
+        const title = document.getElementById('success-msg-title');
+        const body = document.getElementById('success-msg-body');
+        if (lang === 'ar') {
+        title.innerText = "تم الطلب بنجاح!";
+        body.innerText = `لقد قمت بطلب (${productName})، يمكنك متابعة حالة طلبك من قسم "طلباتي" في الأعلى.`;
+        } else {
+        title.innerText = "Success!";
+        body.innerText = `You have ordered (${productName}). You can follow your order status from the "My Orders" section above.`;
+        }
+        modal.style.display = 'flex';
+        }
+
+        window.closeSuccessModal = () => { document.getElementById('successModal').style.display = 'none'; };
+
+        window.openOrdersModal = async () => {
+        const modal = document.getElementById('ordersModal');
+        const list = document.getElementById('ordersList');
+        const lang = localStorage.getItem('lang') || 'ar';
+        const t = translations[lang];
+        modal.style.display = 'flex';
+        list.innerHTML = `<p style="text-align: center;">${t.loading}</p>`;
+        try {
+        const q = query(collection(db, "orders"), where("userEmail", "==", auth.currentUser.email));
+        const snap = await getDocs(q);
+        list.innerHTML = "";
+        if (snap.empty) { list.innerHTML = `<p style="text-align: center;">${t.empty}</p>`; return; }
+        snap.forEach(doc => {
+        const data = doc.data();
+        let sClass = 'status-pending', sText = t.pending;
+        if (data.status === 'تم تأكيد طلبك') { sClass = 'status-confirmed'; sText = t.confirmed; }
+        else if (data.status === 'طلبك قيد التنفيذ') { sClass = 'status-processing'; sText = t.processing; }
+        else if (data.status === 'طلبك في التوصيل') { sClass = 'status-shipping'; sText = t.shipping; }
+        else if (data.status === 'تم التوصيل') { sClass = 'status-delivered'; sText = t.delivered; }
+        list.innerHTML += `<div class="order-item"><div><strong>${data.productName}</strong><br><small>${data.price} ${t.currency}</small></div><span class="status-badge ${sClass}">${sText}</span></div>`;
+        });
+        } catch (e) { list.innerHTML = `<p style="color:red; text-align:center;">Error: ${e.message}</p>`; }
+        };
+
+        window.closeOrdersModal = () => { document.getElementById('ordersModal').style.display = 'none'; };
+
+        window.onclick = (event) => {
+        if (event.target == document.getElementById('descModal')) closeModal();
+        if (event.target == document.getElementById('ordersModal')) closeOrdersModal();
+        };
+    </script>
+</body>
+</html>

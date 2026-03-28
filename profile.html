@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملفي الشخصي</title>
+    <link rel="icon" type="image/png" href="./photo/logo2.png">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="prefetch" href="home.html">
+    <link rel="prefetch" href="store.html">
+    <link rel="prefetch" href="goals.html">
+    <link rel="prefetch" href="profile.html">
+    <style>
+        :root {
+            --bg-cream: #FFF9E5;
+            --accent-rose: #E5A9C0;
+            --accent-lavender: #C4A6D7;
+            --text-plum: #000000;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-plum);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* السايد بار - تصميم موحد وسلس */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: var(--white);
+            position: fixed;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-inline-end: 2px solid var(--bg-cream);
+            z-index: 1000;
+        }
+
+        [dir="rtl"] .sidebar {
+            right: 0;
+        }
+
+        [dir="ltr"] .sidebar {
+            left: 0;
+        }
+
+        .sidebar-logo {
+            font-size: 2rem; /* زيادة الحجم قليلاً */
+            font-weight: bold;
+            color: #5C3249;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 2px solid var(--bg-cream);
+            padding-bottom: 15px;
+            /* إضافة الخط هنا */
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px; /* إضافة مسافة بين الحروف ليعطي مظهراً أرقى */
+            text-transform: uppercase; /* جعل الحروف كبيرة دائماً */
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--text-plum);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                background-color: var(--accent-rose);
+                color: var(--white);
+            }
+
+        .main-container {
+            flex: 1;
+            padding: 40px;
+            box-sizing: border-box;
+            transition: margin 0.3s ease;
+        }
+
+        [dir="rtl"] .main-container {
+            margin-right: 250px;
+        }
+
+        [dir="ltr"] .main-container {
+            margin-left: 250px;
+        }
+
+        .profile-card {
+            max-width: 500px;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid var(--bg-cream);
+        }
+
+        .user-avatar {
+            width: 90px;
+            height: 90px;
+            background: var(--accent-lavender);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            font-weight: bold;
+            margin: 0 auto 25px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            text-align: initial;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #555;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--bg-cream);
+            border-radius: 15px;
+            font-family: 'Tajawal';
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.3s;
+        }
+
+            input:focus {
+                border-color: var(--accent-lavender);
+            }
+
+        .btn-save {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-lavender);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+            font-size: 16px;
+        }
+
+        /* تنسيق مودال النجاح المخصص */
+        .custom-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-body {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            width: 85%;
+            max-width: 380px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border: 2px solid var(--accent-lavender);
+            animation: modalPop 0.3s ease;
+        }
+
+        @keyframes modalPop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+            }
+
+                .sidebar span, .sidebar-logo {
+                    display: none;
+                }
+
+            [dir="rtl"] .main-container {
+                margin-right: 80px;
+            }
+
+            [dir="ltr"] .main-container {
+                margin-left: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="home.html" style="text-decoration: none; color: inherit;">BATEEL</a>
+        </div>
+        <nav style="flex: 1; display: flex; flex-direction: column;">
+            <a href="home.html" class="nav-link"><i class="fas fa-home"></i> <span id="txt-home">الرئيسية</span></a>
+            <a href="goals.html" class="nav-link"><i class="fas fa-bullseye"></i> <span id="txt-goals">أهدافي</span></a>
+            <a href="store.html" class="nav-link"><i class="fas fa-shopping-bag"></i> <span id="txt-store">المتجر</span></a>
+            <a href="profile.html" class="nav-link active"><i class="fas fa-user-edit"></i> <span id="txt-profile">البروفايل</span></a>
+            <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> <span id="txt-about">عن الموقع</span></a>
+
+
+            <div style="margin-top: auto;">
+                <a href="javascript:void(0)" onclick="toggleLanguage()" class="nav-link"><i class="fas fa-language"></i> <span id="txt-lang">English</span></a>
+                <a href="javascript:void(0)" onclick="logout()" class="nav-link" style="color: #ff1493;"><i class="fas fa-sign-out-alt"></i> <span id="txt-logout">خروج</span></a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-container">
+        <h2 id="txt-title" style="margin-bottom: 30px;">تعديل ملفك الشخصي</h2>
+
+        <div class="profile-card">
+            <div class="user-avatar" id="user-initial">?</div>
+
+            <div class="form-group">
+                <label id="lbl-name">اسم العرض</label>
+                <input type="text" id="display-name" placeholder="...">
+            </div>
+
+            <div class="form-group">
+                <label id="lbl-phone">رقم الهاتف</label>
+                <input type="tel" id="user-phone" placeholder="07XXXXXXXX">
+            </div>
+
+            <div class="form-group">
+                <label id="lbl-birth">تاريخ الميلاد</label>
+                <input type="date" id="user-birth">
+            </div>
+
+            <div class="form-group">
+                <label id="lbl-email">البريد الإلكتروني</label>
+                <input type="text" id="user-email" disabled style="background: #fdfdfd; color: #999;">
+            </div>
+
+            <button class="btn-save" onclick="saveProfile()" id="btn-save">حفظ التغييرات</button>
+        </div>
+    </main>
+
+    <div id="successModal" class="custom-modal">
+        <div class="modal-body">
+            <h2 id="modal-success-title" style="color: var(--accent-rose); margin-bottom: 10px;">تم بنجاح!</h2>
+            <p id="modal-success-body" style="color: #555; line-height: 1.6;"></p>
+            <button onclick="closeSuccessModal()" class="btn-save" style="margin-top: 20px; width: 120px; display: inline-block;">موافق</button>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, updateProfile, signOut } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyCJLWfGviuuMeVFOfez3rlQq3nxmjD-PLc",
+        authDomain: "bateel-7.firebaseapp.com",
+        projectId: "bateel-7",
+        storageBucket: "bateel-7.firebasestorage.app",
+        messagingSenderId: "789485819824",
+        appId: "1:789485819824:web:6721b0f49c37192d6e2875",
+        measurementId: "G-1T2JY6463K"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const translations = {
+        ar: {
+        home: "الرئيسية", goals: "أهدافي", store: "المتجر", profile: "البروفايل", lang: "English", logout: "خروج",
+        title: "تعديل ملفك الشخصي", lblName: "اسم العرض", lblPhone: "رقم الهاتف", lblBirth: "تاريخ الميلاد",
+        lblEmail: "البريد الإلكتروني (لا يمكن تعديله)", btnSave: "حفظ التغييرات", success: "تم الحفظ بنجاح! ✅",
+        successTitle: "تم بنجاح!", successBody: "لقد تم تحديث بيانات ملفك الشخصي بنجاح.", okBtn: "موافق", dir: "rtl"
+        },
+        en: {
+        home: "Home", goals: "Goals", store: "Store", profile: "Profile", lang: "العربية", logout: "Logout",
+        title: "Edit Profile", lblName: "Display Name", lblPhone: "Phone Number", lblBirth: "Birth Date",
+        lblEmail: "Email (Read Only)", btnSave: "Save Changes", success: "Saved Successfully! ✅",
+        successTitle: "Success!", successBody: "Your profile information has been updated successfully.", okBtn: "OK", dir: "ltr"
+        }
+        };
+
+        // تبديل اللغة فوري وبدون لاق (بدون Reload)
+        window.toggleLanguage = () => {
+        const currentLang = localStorage.getItem('lang') === 'en' ? 'ar' : 'en';
+        localStorage.setItem('lang', currentLang);
+        applyLanguage();
+        };
+
+        function applyLanguage() {
+        const lang = localStorage.getItem('lang') || 'ar';
+        const t = translations[lang];
+
+        document.documentElement.dir = t.dir;
+        document.documentElement.lang = lang;
+
+        document.getElementById('txt-home').innerText = t.home;
+        document.getElementById('txt-goals').innerText = t.goals;
+        document.getElementById('txt-store').innerText = t.store;
+        document.getElementById('txt-profile').innerText = t.profile;
+        document.getElementById('txt-about').innerText = lang === 'ar' ? "عن الموقع" : "About Site";
+        document.getElementById('txt-lang').innerText = t.lang;
+        document.getElementById('txt-logout').innerText = t.logout;
+        document.getElementById('txt-title').innerText = t.title;
+        document.getElementById('lbl-name').innerText = t.lblName;
+        document.getElementById('lbl-phone').innerText = t.lblPhone;
+        document.getElementById('lbl-birth').innerText = t.lblBirth;
+        document.getElementById('lbl-email').innerText = t.lblEmail;
+        document.getElementById('btn-save').innerText = t.btnSave;
+
+        // تحديث نصوص المودال
+        document.getElementById('modal-success-title').innerText = t.successTitle;
+        document.getElementById('modal-success-body').innerText = t.successBody;
+        document.querySelector('#successModal button').innerText = t.okBtn;
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+        if (user) {
+        applyLanguage();
+        document.getElementById('display-name').value = user.displayName || "";
+        document.getElementById('user-email').value = user.email;
+        document.getElementById('user-initial').innerText = (user.displayName || user.email).charAt(0).toUpperCase();
+
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        if (userDoc.exists()) {
+        const data = userDoc.data();
+        document.getElementById('user-phone').value = data.phone || "";
+        document.getElementById('user-birth').value = data.birthDate || "";
+        }
+        } else { window.location.href = "index.html"; }
+        });
+
+        // دالات المودال الجديد
+        window.showSuccessModal = () => {
+        document.getElementById('successModal').style.display = 'flex';
+        };
+
+        window.closeSuccessModal = () => {
+        document.getElementById('successModal').style.display = 'none';
+        };
+
+        window.saveProfile = async () => {
+        const user = auth.currentUser;
+        const lang = localStorage.getItem('lang') || 'ar';
+        const newName = document.getElementById('display-name').value;
+        const newPhone = document.getElementById('user-phone').value;
+        const newBirth = document.getElementById('user-birth').value;
+
+        try {
+        await updateProfile(user, { displayName: newName });
+        await setDoc(doc(db, "users", user.uid), {
+        phone: newPhone,
+        birthDate: newBirth,
+        displayName: newName
+        }, { merge: true });
+
+        document.getElementById('user-initial').innerText = newName.charAt(0).toUpperCase();
+        showSuccessModal(); // استدعاء المودال بدلاً من alert
+        } catch (e) { alert("Error: " + e.message); }
+        };
+
+        window.logout = () => signOut(auth).then(() => window.location.href = "index.html");
+    </script>
+</body>
+</html>

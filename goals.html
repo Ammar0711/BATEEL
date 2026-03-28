@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهدافي</title>
+    <link rel="icon" type="image/png" href="./photo/logo2.png">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="prefetch" href="home.html">
+    <link rel="prefetch" href="store.html">
+    <link rel="prefetch" href="goals.html">
+    <link rel="prefetch" href="profile.html">
+    <style>
+        :root {
+            --bg-cream: #FFF9E5;
+            --accent-rose: #E5A9C0;
+            --accent-lavender: #C4A6D7;
+            --text-plum: #000000;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-plum);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* السايد بار */
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            background: var(--white);
+            position: fixed;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            border-inline-end: 2px solid var(--bg-cream);
+            z-index: 1000;
+        }
+
+        [dir="rtl"] .sidebar {
+            right: 0;
+        }
+
+        [dir="ltr"] .sidebar {
+            left: 0;
+        }
+
+        .sidebar-logo {
+            font-size: 2rem; /* زيادة الحجم قليلاً */
+            font-weight: bold;
+            color: #5C3249;
+            margin-bottom: 40px;
+            text-align: center;
+            border-bottom: 2px solid var(--bg-cream);
+            padding-bottom: 15px;
+            /* إضافة الخط هنا */
+            font-family: 'Cinzel', serif;
+            letter-spacing: 3px; /* إضافة مسافة بين الحروف ليعطي مظهراً أرقى */
+            text-transform: uppercase; /* جعل الحروف كبيرة دائماً */
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            text-decoration: none;
+            color: var(--text-plum);
+            border-radius: 15px;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                background-color: var(--accent-rose);
+                color: var(--white);
+            }
+
+        .main-container {
+            flex: 1;
+            padding: 40px;
+            box-sizing: border-box;
+            transition: margin 0.3s ease;
+        }
+
+        [dir="rtl"] .main-container {
+            margin-right: 250px;
+        }
+
+        [dir="ltr"] .main-container {
+            margin-left: 250px;
+        }
+
+        .goals-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 30px;
+        }
+
+        /* تصميم الدائرة الاحترافي */
+        .progress-section {
+            background: white;
+            padding: 40px 20px;
+            border-radius: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(196, 166, 215, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: fit-content;
+        }
+
+        .svg-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        svg {
+            transform: rotate(-90deg);
+            width: 200px;
+            height: 200px;
+        }
+
+        .circle-bg {
+            fill: none;
+            stroke: #f0f0f0;
+            stroke-width: 12;
+        }
+
+        .circle-progress {
+            fill: none;
+            stroke: var(--accent-lavender);
+            stroke-width: 12;
+            stroke-linecap: round;
+            stroke-dasharray: 565.48; /* Circumference of 2 * PI * 90 */
+            stroke-dashoffset: 565.48;
+            transition: stroke-dashoffset 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .percent-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: var(--accent-lavender);
+        }
+
+        /* قائمة الأهداف */
+        .goals-list-card {
+            background: white;
+            padding: 35px;
+            border-radius: 40px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+        }
+
+        .add-goal-box {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+            background: var(--bg-cream);
+            padding: 8px;
+            border-radius: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            background: transparent;
+            font-family: 'Tajawal';
+            font-size: 16px;
+            outline: none;
+        }
+
+        /* تعديل زر الإضافة ليكون تفاعلياً */
+        .btn-add {
+            background: var(--accent-lavender);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(196, 166, 215, 0.4);
+        }
+
+            .btn-add:hover {
+                transform: scale(1.1) rotate(90deg);
+                background: var(--accent-rose);
+                box-shadow: 0 6px 20px rgba(229, 169, 192, 0.5);
+            }
+
+        .goal-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px;
+            border-bottom: 1px solid #f9f9f9;
+            transition: 0.3s;
+            border-radius: 15px;
+        }
+
+            .goal-item:hover {
+                background: var(--bg-cream);
+                transform: translateX(-5px);
+            }
+
+        [dir="ltr"] .goal-item:hover {
+            transform: translateX(5px);
+        }
+
+        .goal-text {
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .completed .goal-text {
+            text-decoration: line-through;
+            color: #bbb;
+        }
+
+        .btn-action {
+            border: none;
+            background: none;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 5px;
+            transition: 0.3s;
+        }
+
+            .btn-action:hover {
+                transform: scale(1.25);
+            }
+
+        /* تنسيق زر البروفايل الزهري الثابت */
+        .user-avatar-circle {
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent-lavender) !important;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--white) !important;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            text-decoration: none;
+            border: 2px solid var(--white);
+        }
+
+            .user-avatar-circle:hover {
+                background-color: var(--accent-lavender) !important;
+                color: var(--white) !important;
+                transform: scale(1.05);
+            }
+
+        /* المودال المخصص للإشعارات */
+        .custom-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-body {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            text-align: center;
+            width: 85%;
+            max-width: 380px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border: 2px solid var(--accent-lavender);
+            animation: modalPop 0.3s ease;
+        }
+
+        @keyframes modalPop {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .modal-btns {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn-modal {
+            flex: 1;
+            padding: 12px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Tajawal';
+            transition: 0.3s;
+        }
+
+        .btn-confirm {
+            background: var(--accent-lavender);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .btn-modal:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                width: 80px;
+            }
+
+                .sidebar span, .sidebar-logo {
+                    display: none;
+                }
+
+            [dir="rtl"] .main-container {
+                margin-right: 80px;
+            }
+
+            [dir="ltr"] .main-container {
+                margin-left: 80px;
+            }
+
+            .goals-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <a href="home.html" style="text-decoration: none; color: inherit;">BATEEL</a>
+        </div>
+        <nav style="flex: 1; display: flex; flex-direction: column;">
+            <a href="home.html" class="nav-link"><i class="fas fa-home"></i> <span id="txt-home">الرئيسية</span></a>
+            <a href="goals.html" class="nav-link active"><i class="fas fa-bullseye"></i> <span id="txt-goals">أهدافي</span></a>
+            <a href="store.html" class="nav-link"><i class="fas fa-shopping-bag"></i> <span id="txt-store">المتجر</span></a>
+            <a href="profile.html" class="nav-link"><i class="fas fa-user-edit"></i> <span id="txt-profile">البروفايل</span></a>
+            <a href="about.html" class="nav-link"><i class="fas fa-info-circle"></i> <span id="txt-about">عن الموقع</span></a>
+
+            <div style="margin-top: auto;">
+                <a href="javascript:void(0)" onclick="toggleLanguage()" class="nav-link"><i class="fas fa-language"></i> <span id="txt-lang">English</span></a>
+                <a href="javascript:void(0)" onclick="logout()" class="nav-link" style="color: #ff1493;"><i class="fas fa-sign-out-alt"></i> <span id="txt-logout">خروج</span></a>
+            </div>
+        </nav>
+    </aside>
+
+    <main class="main-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
+            <h2 id="txt-title" style="margin:0;">تتبع أهدافي</h2>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <a href="profile.html" id="user-initial-circle" class="user-avatar-circle">?</a>
+            </div>
+        </div>
+
+        <div class="goals-wrapper">
+            <div class="goals-list-card">
+                <div class="add-goal-box">
+                    <input type="text" id="goalInput" placeholder="أضف هدفاً جديداً...">
+                    <button class="btn-add" onclick="addGoal()" id="btn-add"><i class="fas fa-plus"></i></button>
+                </div>
+                <div id="goalList"></div>
+            </div>
+
+            <div class="progress-section">
+                <h3 id="txt-progress" style="margin-bottom: 25px;">نسبة الإنجاز</h3>
+                <div class="svg-container">
+                    <svg>
+                        <circle class="circle-bg" cx="100" cy="100" r="90"></circle>
+                        <circle class="circle-progress" id="progress-bar" cx="100" cy="100" r="90"></circle>
+                    </svg>
+                    <span class="percent-text" id="percent-text">0%</span>
+                </div>
+                <p id="stat-msg" style="margin-top: 20px; font-weight: bold; color: var(--accent-rose);"></p>
+            </div>
+        </div>
+    </main>
+
+    <div id="deleteModal" class="custom-modal">
+        <div class="modal-body">
+            <span class="modal-icon">🗑️</span>
+            <h3 id="del-title">هل أنتِ متأكدة؟</h3>
+            <p id="del-body" style="color: #666;">سيتم حذف هذا الهدف نهائياً.</p>
+            <div class="modal-btns">
+                <button class="btn-modal btn-cancel" onclick="closeDelModal()">إلغاء</button>
+                <button class="btn-modal btn-confirm" id="confirmDelBtn">حذف</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyCJLWfGviuuMeVFOfez3rlQq3nxmjD-PLc",
+        authDomain: "bateel-7.firebaseapp.com",
+        projectId: "bateel-7",
+        storageBucket: "bateel-7.firebasestorage.app",
+        messagingSenderId: "789485819824",
+        appId: "1:789485819824:web:6721b0f49c37192d6e2875",
+        measurementId: "G-1T2JY6463K"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        let userGoals = [];
+        let goalToDeleteId = null;
+
+        const translations = {
+        ar: { home: "الرئيسية", goals: "أهدافي", store: "المتجر", profile: "البروفايل", lang: "English", logout: "خروج", title: "تتبع أهدافي ", progress: "نسبة الإنجاز", placeholder: "أضف هدفاً جديداً...", success: "عمل رائع! ", keepGoing: "استمري في العمل!", delTitle: "هل أنتِ متأكدة؟", delBody: "سيتم حذف هذا الهدف نهائياً.", delBtn: "حذف", cancelBtn: "إلغاء", dir: "rtl" },
+        en: { home: "Home", goals: "Goals", store: "Store", profile: "Profile", lang: "العربية", logout: "Logout", title: "My Goals ", progress: "Achievement", placeholder: "Add a new goal...", success: "Great Job!", keepGoing: "Keep Going!", delTitle: "Are you sure?", delBody: "This goal will be deleted permanently.", delBtn: "Delete", cancelBtn: "Cancel", dir: "ltr" }
+        };
+
+        window.toggleLanguage = () => {
+        const currentLang = localStorage.getItem('lang') === 'en' ? 'ar' : 'en';
+        localStorage.setItem('lang', currentLang);
+        applyLanguage();
+        };
+
+        function applyLanguage() {
+        const lang = localStorage.getItem('lang') || 'ar';
+        const t = translations[lang];
+        document.documentElement.dir = t.dir;
+        document.getElementById('txt-home').innerText = t.home;
+        document.getElementById('txt-goals').innerText = t.goals;
+        document.getElementById('txt-store').innerText = t.store;
+        document.getElementById('txt-profile').innerText = t.profile;
+        document.getElementById('txt-about').innerText = lang === 'ar' ? "عن الموقع" : "About Site";
+        document.getElementById('txt-lang').innerText = t.lang;
+        document.getElementById('txt-logout').innerText = t.logout;
+        document.getElementById('txt-title').innerText = t.title;
+        document.getElementById('txt-progress').innerText = t.progress;
+        document.getElementById('goalInput').placeholder = t.placeholder;
+
+        // ترجمة نصوص المودال
+        if(document.getElementById('del-title')) {
+        document.getElementById('del-title').innerText = t.delTitle;
+        document.getElementById('del-body').innerText = t.delBody;
+        document.querySelector('.btn-confirm').innerText = t.delBtn;
+        document.querySelector('.btn-cancel').innerText = t.cancelBtn;
+        }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+        if (user) {
+        applyLanguage();
+        const userName = user.displayName || user.email || "User";
+        document.getElementById('user-initial-circle').innerText = userName.charAt(0).toUpperCase();
+        onSnapshot(doc(db, "user_goals", user.uid), (docSnap) => {
+        userGoals = docSnap.exists() ? docSnap.data().goals : [];
+        render();
+        });
+        } else { window.location.href = "index.html"; }
+        });
+
+        window.addGoal = async () => {
+        const input = document.getElementById('goalInput');
+        if (input.value.trim()) {
+        userGoals.push({ id: Date.now(), text: input.value, completed: false });
+        await setDoc(doc(db, "user_goals", auth.currentUser.uid), { goals: userGoals });
+        input.value = "";
+        }
+        };
+
+        window.toggleGoal = async (id) => {
+        userGoals = userGoals.map(g => g.id === id ? { ...g, completed: !g.completed } : g);
+        await setDoc(doc(db, "user_goals", auth.currentUser.uid), { goals: userGoals });
+        };
+
+        // دالات المودال الجديد
+        window.deleteGoal = (id) => {
+        goalToDeleteId = id;
+        document.getElementById('deleteModal').style.display = 'flex';
+        };
+
+        window.closeDelModal = () => {
+        document.getElementById('deleteModal').style.display = 'none';
+        goalToDeleteId = null;
+        };
+
+        document.getElementById('confirmDelBtn').onclick = async () => {
+        if (goalToDeleteId) {
+        userGoals = userGoals.filter(g => g.id !== goalToDeleteId);
+        await setDoc(doc(db, "user_goals", auth.currentUser.uid), { goals: userGoals });
+        closeDelModal();
+        }
+        };
+
+        function render() {
+        const list = document.getElementById('goalList');
+        const lang = localStorage.getItem('lang') || 'ar';
+        list.innerHTML = "";
+        let done = 0;
+        userGoals.forEach(g => {
+        if (g.completed) done++;
+        const item = document.createElement('div');
+        item.className = `goal-item ${g.completed ? 'completed' : ''}`;
+        item.innerHTML = `
+        <span class="goal-text">${g.text}</span>
+        <div class="actions">
+        <button class="btn-action" onclick="toggleGoal(${g.id})">${g.completed ? '✅' : '✔️'}</button>
+        <button class="btn-action" onclick="deleteGoal(${g.id})">🗑️</button>
+        </div>`;
+        list.appendChild(item);
+        });
+
+        const percent = userGoals.length ? Math.round((done / userGoals.length) * 100) : 0;
+        updateCircle(percent);
+
+        const msg = document.getElementById('stat-msg');
+        if (percent === 100 && userGoals.length > 0) msg.innerText = translations[lang].success;
+        else if (percent > 0) msg.innerText = translations[lang].keepGoing;
+        else msg.innerText = "";
+        }
+
+        function updateCircle(percent) {
+        const circle = document.getElementById('progress-bar');
+        const text = document.getElementById('percent-text');
+        const circumference = 2 * Math.PI * 90;
+        const offset = circumference - (percent / 100 * circumference);
+        circle.style.strokeDashoffset = offset;
+        text.innerText = percent + "%";
+        }
+
+        window.logout = () => signOut(auth).then(() => window.location.href = "index.html");
+    </script>
+</body>
+</html>

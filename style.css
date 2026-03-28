@@ -1,0 +1,376 @@
+/* --- إعداد المتغيرات الأساسية --- */
+:root {
+    --cream-silk: #FFF9E5; /* خلفية الصفحة الأساسية */
+    --dusty-rose: #E5A9C0; /* الأزرار، العناوين، والعناصر النشطة */
+    --soft-lavender: #C4A6D7; /* لمسات ثانوية وأيقونات */
+    --golden-bud: #F3E292; /* حدود ناعمة وفواصل */
+    --deep-plum: #5C3249; /* لون النص الأساسي */
+    --white: #ffffff;
+    --soft-shadow: 0 10px 30px rgba(92, 50, 73, 0.08);
+    --hover-shadow: 0 15px 35px rgba(92, 50, 73, 0.12);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- الإعدادات العامة --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: var(--cream-silk);
+    color: var(--deep-plum);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* تخصيص شريط التمرير (Scrollbar) ليبدو أنيقاً */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cream-silk);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--golden-bud);
+    border-radius: 10px;
+}
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--dusty-rose);
+    }
+
+/* --- القائمة الجانبية (Sidebar) --- */
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    background: var(--white);
+    position: fixed;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 20px;
+    border-inline-end: 2px solid var(--golden-bud);
+    z-index: 1000;
+    box-shadow: 5px 0 25px rgba(0,0,0,0.02);
+}
+
+.sidebar-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--deep-plum);
+    margin-bottom: 50px;
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed var(--golden-bud);
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 20px;
+    text-decoration: none;
+    color: var(--deep-plum);
+    border-radius: 20px;
+    margin-bottom: 12px;
+    transition: var(--transition);
+    font-weight: 500;
+}
+
+    .nav-link i {
+        color: var(--dusty-rose);
+        font-size: 1.2rem;
+        transition: var(--transition);
+    }
+
+    .nav-link:hover, .nav-link.active {
+        background-color: var(--dusty-rose);
+        color: var(--white) !important;
+        transform: translateX(-5px); /* تأثير حركة بسيط عند الاختيار */
+    }
+
+        .nav-link:hover i, .nav-link.active i {
+            color: var(--white) !important;
+        }
+
+/* --- البطاقات (Cards) --- */
+.card, .login-card, .profile-card, .product-card {
+    background: var(--white);
+    border-radius: 30px;
+    border: 1px solid var(--golden-bud);
+    padding: 30px;
+    box-shadow: var(--soft-shadow);
+    transition: var(--transition);
+    margin-bottom: 25px;
+}
+
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--hover-shadow);
+    }
+
+/* --- الأزرار (Buttons) --- */
+.login-btn, .save-btn, .btn-buy, .btn-primary, button {
+    background: var(--dusty-rose);
+    color: var(--white) !important;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 18px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: var(--transition);
+    box-shadow: 0 4px 15px rgba(229, 169, 192, 0.3);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+    .login-btn:hover, .save-btn:hover, .btn-buy:hover, .btn-primary:hover, button:hover {
+        background: var(--deep-plum);
+        transform: scale(1.03);
+        box-shadow: 0 6px 20px rgba(92, 50, 73, 0.2);
+    }
+
+/* --- المدخلات (Inputs & Forms) --- */
+input, textarea, select {
+    width: 100%;
+    padding: 16px;
+    border: 2px solid var(--bg-cream); /* حدود باهتة جداً */
+    background-color: #fcfcfc;
+    border-radius: 18px;
+    color: var(--deep-plum);
+    font-size: 1rem;
+    outline: none;
+    transition: var(--transition);
+    margin-bottom: 15px;
+}
+
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--dusty-rose);
+        background-color: var(--white);
+        box-shadow: 0 0 0 4px rgba(229, 169, 192, 0.1);
+    }
+
+/* --- التنبيهات (Toast) --- */
+.toast-notification {
+    position: fixed;
+    bottom: 30px; /* تغيير المكان للأسفل ليكون ألطف */
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--white);
+    color: var(--deep-plum);
+    padding: 18px 35px;
+    border-radius: 25px;
+    border: 2px solid var(--dusty-rose);
+    z-index: 9999;
+    opacity: 0;
+    box-shadow: var(--hover-shadow);
+    transition: var(--transition);
+}
+
+    .toast-notification.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+
+/* --- تحسينات الشاشات الصغيرة --- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 80px;
+        padding: 20px 10px;
+    }
+
+    .sidebar-logo, .nav-link span {
+        display: none;
+    }
+
+    .nav-link {
+        justify-content: center;
+        padding: 15px;
+    }
+}
+
+/* تحسين حاوية دائرة الإنجاز */
+.progress-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    position: relative;
+    /* التدرج الافتراضي عند التحميل */
+    background: conic-gradient(var(--dusty-rose) 0%, var(--bg-cream) 0%);
+    box-shadow: 0 10px 20px rgba(229, 169, 192, 0.2);
+    transition: transform 0.3s ease;
+}
+
+:root {
+    --bg-cream: #FFF9E5;
+    --main-lavender: #C4A6D7; /* لون كبسة Home من الصورة */
+    --text-plum: #5C3249;
+    --white: #ffffff;
+    --transition: all 0.3s ease;
+}
+
+/* تثبيت لون يوم اليوم في التقويم */
+.day.today {
+    background-color: #C4A6D7 !important; /* البنفسجي المطلوب */
+    color: white !important;
+    border-color: #C4A6D7 !important;
+}
+
+/* تعديل لون النقطة تحت التاريخ إذا كان فيه ملاحظة */
+.note-dot {
+    background-color: #C4A6D7 !important;
+}
+
+/* التأكد من خلفية الدائرة */
+.progress-circle {
+    background: conic-gradient(#C4A6D7 0%, #ffffff 0%);
+}
+
+/* تعديل دائرة الإنجاز */
+.progress-circle {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+    position: relative;
+    /* الخلفية بيضاء والتعبئة بنفسجي */
+    background: conic-gradient(var(--main-lavender) 0%, var(--white) 0%);
+    box-shadow: 0 8px 20px rgba(196, 166, 215, 0.2);
+}
+
+    .progress-circle::after {
+        content: attr(data-progress);
+        position: absolute;
+        width: 130px;
+        height: 130px;
+        background: var(--white);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 1.6rem;
+        color: var(--text-plum);
+    }
+
+/* تعديل الحدود لتصبح بيضاء أو شفافة خفيفة */
+.card, .sidebar {
+    border: 1px solid rgba(229, 169, 192, 0.2); /* حدود ناعمة جداً بلون الزهري بدل الأصفر */
+    background: var(--white);
+}
+
+/* تحسين شكل المهام في الرئيسية */
+.task-item {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 15px;
+    transition: 0.2s;
+    border-bottom: 1px solid var(--bg-cream);
+}
+
+    .task-item:hover {
+        background-color: var(--bg-cream);
+    }
+
+    .task-item input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        accent-color: var(--dusty-rose);
+        cursor: pointer;
+    }
+
+/* --- تحسينات النافذة المنبثقة (Modal) لتطابق ملف الـ CSS الجديد --- */
+#goalsOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(92, 50, 73, 0.15); /* ظل خفيف بلون الـ Deep Plum */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    backdrop-filter: blur(8px);
+}
+
+.goals-modal {
+    background: var(--white);
+    width: 90%;
+    max-width: 500px;
+    border-radius: 35px; /* حواف دائرية أكثر لتناسب الهوية */
+    padding: 35px;
+    border: 3px solid var(--golden-bud); /* حدود ذهبية ناعمة كما في الـ CSS */
+    box-shadow: var(--hover-shadow); /* استخدام الظل المعرف في ملف الـ CSS */
+    transform: scale(0.8) translateY(20px);
+    opacity: 0;
+    transition: var(--transition);
+    color: var(--deep-plum);
+}
+
+#goalsOverlay.active .goals-modal {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.close-btn {
+    float: left;
+    cursor: pointer;
+    font-size: 1.8rem;
+    color: var(--dusty-rose);
+    transition: var(--transition);
+}
+
+    .close-btn:hover {
+        color: var(--deep-plum);
+        transform: rotate(90deg);
+    }
+
+/* تحسين شكل المدخلات داخل المودال */
+#modalGoalInput {
+    border: 2px solid var(--cream-silk) !important;
+    background-color: #fcfcfc !important;
+}
+
+    #modalGoalInput:focus {
+        border-color: var(--dusty-rose) !important;
+        background-color: var(--white) !important;
+    }
+
+/* تنسيق عناصر الأهداف داخل القائمة */
+.modal-goal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px dashed var(--golden-bud);
+    transition: var(--transition);
+}
+
+    .modal-goal-item:last-child {
+        border-bottom: none;
+    }
+
+    .modal-goal-item span {
+        font-weight: 500;
+        color: var(--deep-plum);
+    }

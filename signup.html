@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب جديد</title>
+    <link rel="icon" type="image/png" href="./photo/logo2.png">
+    <link rel="prefetch" href="index.html">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-cream: #FFF9E5;
+            --accent-rose: #E5A9C0;
+            --accent-lavender: #C4A6D7;
+            --text-plum: #000000;
+            --white: #ffffff;
+        }
+
+        body {
+            background-image: url('./photo/bg.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            margin: 0;
+            font-family: 'Tajawal', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .kitty-logo {
+            position: relative;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+            .kitty-logo img {
+                width: 220px;
+                height: auto;
+                position: absolute;
+                top: 130%;
+                left: 50%;
+                transform: translate(-50%, -60%);
+                z-index: 15;
+            }
+
+        .login-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 35px;
+            box-shadow: 0 15px 35px rgba(196, 166, 215, 0.2);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            z-index: 100;
+            border: 1px solid rgba(196, 166, 215, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        h2 {
+            margin: 0 0 10px;
+            color: var(--text-plum);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 30px;
+            display: block;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+            text-align: right;
+        }
+
+            .input-group input {
+                width: 100%;
+                padding: 15px;
+                border: 2px solid var(--bg-cream);
+                border-radius: 15px;
+                outline: none;
+                font-family: 'Tajawal';
+                box-sizing: border-box;
+                background: #fafafa;
+                font-size: 16px;
+                transition: 0.3s;
+                text-align: right;
+                direction: rtl;
+            }
+
+        #new-password {
+            direction: ltr;
+            text-align: right;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-lavender);
+            background: white;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--accent-rose);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(229, 169, 192, 0.4);
+            margin-top: 10px;
+        }
+
+            .login-btn:hover {
+                background: var(--accent-lavender);
+                transform: scale(1.02);
+            }
+
+        .footer-links {
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+
+            .footer-links a {
+                color: var(--accent-lavender);
+                text-decoration: none;
+                font-weight: bold;
+                transition: 0.3s;
+            }
+
+                .footer-links a:hover {
+                    color: var(--accent-rose);
+                }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="kitty-logo">
+            <img src="./photo/flower.png" alt="Logo">
+        </div>
+        <h2>إنشاء حساب</h2>
+        <span class="subtitle">انضمي لعالمنا الذكي والجميل</span>
+
+        <form id="signupForm">
+            <div class="input-group">
+                <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+            </div>
+            <div class="input-group">
+                <input type="password" id="new-password" placeholder="كلمة المرور (إنجليزي فقط)" required
+                       oninput="this.value = this.value.replace(/[^a-zA-Z0-9!@#$%^&*]/g, '')">
+            </div>
+            <div class="input-group">
+                <input type="tel" id="phone" placeholder="رقم الهاتف" required>
+            </div>
+            <button type="submit" class="login-btn">ابدأي الرحلة</button>
+        </form>
+
+        <div class="footer-links">
+            لديكِ حساب بالفعل؟ <a href="index.html">سجلي دخولكِ هنا</a>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/12.9.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+        apiKey: "AIzaSyCJLWfGviuuMeVFOfez3rlQq3nxmjD-PLc",
+        authDomain: "bateel-7.firebaseapp.com",
+        projectId: "bateel-7",
+        storageBucket: "bateel-7.firebasestorage.app",
+        messagingSenderId: "789485819824",
+        appId: "1:789485819824:web:6721b0f49c37192d6e2875",
+        measurementId: "G-1T2JY6463K"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const pass = document.getElementById('new-password').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+
+        try {
+        const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+        await setDoc(doc(db, "users", userCredential.user.uid), {
+        email: email,
+        phone: phone,
+        createdAt: new Date().getTime()
+        });
+
+        // تم إزالة الـ alert لضمان تجربة مستخدم سلسة
+        window.location.href = "complete-profile.html";
+        } catch (error) {
+        // نترك رسالة الخطأ فقط لنعرف إذا حدثت مشكلة في التسجيل
+        alert("خطأ: " + error.message);
+        }
+        });
+    </script>
+</body>
+</html>
